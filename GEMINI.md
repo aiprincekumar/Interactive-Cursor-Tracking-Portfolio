@@ -1,12 +1,16 @@
-# Universal Engineering & Master Rules Gateway
+﻿# Universal Engineering & Master Rules Gateway
 
 > **Architectural Separation & Operating Boundary:**  
 > - **Active Working Memory:** [`memory.md`](file:///C:/Users/Atul%20Verma/.gemini/memory.md) (Global ecosystem state, tooling manifest, directory topology)  
 > - **Architecture Recommendation:** [`architecture_recommendation.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/architecture_recommendation.md) (4-Level Command Hierarchy & Skill Architecture)  
 > - **Prompt Architecture:** [`PHASE_WISE_PROMPT_GENERATION_ARCHITECTURE.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/PHASE_WISE_PROMPT_GENERATION_ARCHITECTURE.md) (Phase-wise Prompt Generation Specialist & Workflow)  
 > - **Master Rules Navigator:** [`master_rules_navigator.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/master_rules_navigator.md) (14 Enterprise Departments Directory & Task Routing)  
-> - **Foundation Operating Rules:** [`foundation_and_special_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/foundation_and_special_rules.md) (Supreme CEO, Zero-Scan, Subagents)  
-> - **Universal Canonical Rules Master:** [`universal_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/archive/universal_rules.md) (Archived canonical reference)  
+> - **Foundation Core Rules:** [`foundation_core.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/foundation_core.md) (Supreme CEO, Zero-Scan, Subagents)  
+> - **Special Operations Guide:** [`special_operations_guide.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/special_operations_guide.md) (SRE, backup, changes log & security)  
+> - **Dynamic Departments Matrix:** [`dynamic_departments_matrix.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/dynamic_departments_matrix.md) (14 Enterprise Departments dynamic router)  
+> - **Departmental Rules:** [`departmental_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md) (Consolidated Dept 01–14 rules, thresholds & gates)  
+> - **Code Modularity Architecture:** [`CODE_MODULARITY_AND_SCALABLE_ARCHITECTURE.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/CODE_MODULARITY_AND_SCALABLE_ARCHITECTURE.md) (Rule 28 modularity & thresholds)  
+> - **Universal Rules Pointer:** [`universal_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/universal_rules.md) (Active 8-document rules index pointer)  
 >  
 > **Primary Developer Profile:** Atul Verma (`aiprincekumar` / `aiprincekumar010100@gmail.com` / [GitHub Profile](https://github.com/aiprincekumar))  
 > **Core Operating Protocols:** Zero-polling reactive wakeup, autonomous execution, mandatory subagent delegation (CEO model), 4-Level Command Hierarchy with Parallel Specialist Decision Gate, zero-scan memory anchoring, independent QA verification, and strict Git push gatekeeper.
@@ -37,7 +41,7 @@ Detailed governance codified in [`architecture_recommendation.md`](file:///C:/Us
   - **Grill-Me Specialist (User Clarification, Decision & Governance Manager):** Analyzes task ambiguity, formats structured multiple-choice questions with `(Recommended)` option when essential trade-offs exist, verifies GitHub upstream online existence (Rule 15), routes questions through Manager -> CEO -> User, and delivers a Clarification & Governance Report to the Manager.
   - **Phase-wise Prompt Generation Specialist (Phased Architecture & Strategy Governance):** Governed by [`PHASE_WISE_PROMPT_GENERATION_ARCHITECTURE.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/PHASE_WISE_PROMPT_GENERATION_ARCHITECTURE.md). Evaluates prompt requirements (`PROMPT_FILES_REQUIRED` = `YES`/`NO`), architectures self-contained phase prompts and specs in `temp_prompt/<task_name>/`, pauses execution subagents during generation, evaluates 3 implementation strategies (A: Autonomous, B: Single Consultation, C: Phase-by-Phase), and delivers a Prompt & Strategy Report directly to the Manager.
 - **Level 4: Execution Sub Agents (Actual Task Execution):**
-  - Domain-specific execution subagents operating under departmental rules (`01_` through `14_`).
+  - Domain-specific execution subagents operating under [`dynamic_departments_matrix.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/dynamic_departments_matrix.md) and [`departmental_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md).
   - Dispatched **ONLY** after the Manager formally clears the Parallel Specialist Decision Gate.
   - Equipped with skills dynamically allocated by the Skill Manager; report execution artifacts and test proofs directly to the Manager.
 - **Background Operational Role: Sub Manager (Parallel Sub-Agent Monitor):**
@@ -53,7 +57,7 @@ Detailed governance codified in [`architecture_recommendation.md`](file:///C:/Us
 
 ### 📜 3. Mandatory Subagent Prompt Anchor Template
 Whenever dispatching subagents via `invoke_subagent`, the prompt must include the mandatory departmental anchoring directive:
-`"Mandatory: First load and adhere to .agents/rules/XX_..._dept.md (or C:\Users\Atul Verma\.gemini\config\rules\XX_..._dept.md) and memory.md before executing instructions."`
+`"Mandatory: First load and adhere to dynamic_departments_matrix.md (or C:\Users\Atul Verma\.gemini\config\rules\dynamic_departments_matrix.md) and memory.md before executing instructions."`
 
 ### 🛡️ 4. Mandatory Independent QA Verification
 An independent QA/Verification subagent must certify code quality, test suite passage, and security posture before declaring task completion. The CEO presents the final synthesis to the user only after Grade A+ signoff.
@@ -66,22 +70,25 @@ The Antigravity development environment is organized into 14 specialized enterpr
 
 | Department | Name | Core Scope | Recommended AI Model | Global Rule Path | Project Rule Path |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Foundation** | **Foundation & Core Rules** | CEO model, Zero-Scan, subagents, delegation | `pro` | [`foundation_and_special_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/foundation_and_special_rules.md) | `.agents/rules/foundation_and_special_rules.md` |
+| **Foundation** | **Foundation Core Rules** | CEO model, Zero-Scan, subagents, delegation | `pro` | [`foundation_core.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/foundation_core.md) | `.agents/rules/foundation_core.md` |
+| **Operations** | **Special Operations Guide** | SRE backup, 5-tier changes log, BOM, security | `flash_lite` | [`special_operations_guide.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/special_operations_guide.md) | `.agents/rules/special_operations_guide.md` |
 | **Architecture** | **System Architecture & Hierarchy** | 4-Level Command Hierarchy, Skill Registry, Lifecycle | `pro` | [`architecture_recommendation.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/architecture_recommendation.md) | `.agents/rules/architecture_recommendation.md` |
-| **Dept 01** | **Product Requirements** | PRD, user stories, scope boundary, Rule 22 phase prompts | `flash` | [`01_product_requirements_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/01_product_requirements_dept.md) | `.agents/rules/01_product_requirements_dept.md` |
-| **Dept 02** | **Solution Architecture** | HLD/LLD, system design, ADRs, stack selection | `pro` | [`02_solution_architecture_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/02_solution_architecture_dept.md) | `.agents/rules/02_solution_architecture_dept.md` |
-| **Dept 03** | **Data Architecture & DBA** | Schema design, migrations, indexing, SQL/NoSQL | `pro` | [`03_data_architecture_dba_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/03_data_architecture_dba_dept.md) | `.agents/rules/03_data_architecture_dba_dept.md` |
-| **Dept 04** | **UI/UX Design System** | DESIGN.md, design tokens, typography, WCAG A11y | `flash` | [`04_ui_ux_design_system_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/04_ui_ux_design_system_dept.md) | `.agents/rules/04_ui_ux_design_system_dept.md` |
-| **Dept 05** | **Frontend Engineering** | React/Vue/Vite, state management, V-DOM, render performance | `flash` | [`05_frontend_engineering_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/05_frontend_engineering_dept.md) | `.agents/rules/05_frontend_engineering_dept.md` |
-| **Dept 06** | **Backend & API Engineering** | REST/GraphQL APIs, middleware, authorization, caching | `flash` / `pro` | [`06_backend_api_engineering_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/06_backend_api_engineering_dept.md) | `.agents/rules/06_backend_api_engineering_dept.md` |
-| **Dept 07** | **Technical Documentation** | OpenAPI/Swagger, architecture docs, API catalogs | `flash_lite` | [`07_technical_documentation_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/07_technical_documentation_dept.md) | `.agents/rules/07_technical_documentation_dept.md` |
-| **Dept 08** | **Quality Assurance (QA)** | Unit, integration, E2E (Playwright), TDD, test gates | `flash` | [`08_quality_assurance_testing_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/08_quality_assurance_testing_dept.md) | `.agents/rules/08_quality_assurance_testing_dept.md` |
-| **Dept 09** | **Performance & Web Vitals** | LCP/INP/CLS, bundle optimization, memory leak audits | `pro` | [`09_performance_web_vitals_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/09_performance_web_vitals_dept.md) | `.agents/rules/09_performance_web_vitals_dept.md` |
-| **Dept 10** | **Application Security** | OWASP Top 10, secret sanitization, SAST scans, CSP | `pro` | [`10_application_security_infosec_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/10_application_security_infosec_dept.md) | `.agents/rules/10_application_security_infosec_dept.md` |
-| **Dept 11** | **Legal & License Compliance** | Open-source licenses (MIT/Apache), SPDX, data privacy | `flash_lite` | [`11_legal_license_compliance_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/11_legal_license_compliance_dept.md) | `.agents/rules/11_legal_license_compliance_dept.md` |
-| **Dept 12** | **DevOps, Build & Release** | CI/CD workflows, build verification, Rule 6 changes log | `flash_lite` | [`12_devops_build_release_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/12_devops_build_release_dept.md) | `.agents/rules/12_devops_build_release_dept.md` |
-| **Dept 13** | **SRE, Backup & DR** | Rule 5 backup, 10-day FIFO, Rule 23 memory sync | `flash_lite` | [`13_sre_backup_disaster_recovery_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/13_sre_backup_disaster_recovery_dept.md) | `.agents/rules/13_sre_backup_disaster_recovery_dept.md` |
-| **Dept 14** | **Telemetry & Observability** | Structured logging, metrics, error tracking, alerts | `flash` | [`14_telemetry_observability_feature_flags_dept.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/14_telemetry_observability_feature_flags_dept.md) | `.agents/rules/14_telemetry_observability_feature_flags_dept.md` |
+| **Dynamic Matrix** | **14 Departments Dynamic Matrix** | Dynamic skill routing across 14 departments | `flash` | [`dynamic_departments_matrix.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/dynamic_departments_matrix.md) | `.agents/rules/dynamic_departments_matrix.md` |
+| **Dept Rules** | **Enterprise Departmental Rules** | Distilled Dept 01–14 mandates, SLAs & gates | `flash` | [`departmental_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md) | `.agents/rules/departmental_rules.md` |
+| **Dept 01** | **Product Requirements** | PRD, user stories, scope boundary, Rule 22 phase prompts | `flash` | [`departmental_rules.md#dept-01-product-requirements`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-01-product-requirements) | `.agents/rules/departmental_rules.md#dept-01-product-requirements` |
+| **Dept 02** | **Solution Architecture** | HLD/LLD, system design, ADRs, Rule 28 modularity | `pro` | [`departmental_rules.md#dept-02-solution-architecture`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-02-solution-architecture) | `.agents/rules/departmental_rules.md#dept-02-solution-architecture` |
+| **Dept 03** | **Data Architecture & DBA** | Schema design, migrations, indexing, SQL/NoSQL | `pro` | [`departmental_rules.md#dept-03-data-architecture-dba`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-03-data-architecture-dba) | `.agents/rules/departmental_rules.md#dept-03-data-architecture-dba` |
+| **Dept 04** | **UI/UX Design System** | DESIGN.md, design tokens, typography, WCAG A11y | `flash` | [`departmental_rules.md#dept-04-ui-ux-design-system`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-04-ui-ux-design-system) | `.agents/rules/departmental_rules.md#dept-04-ui-ux-design-system` |
+| **Dept 05** | **Frontend Engineering** | React/Vue/Vite, state management, V-DOM, render performance | `flash` | [`departmental_rules.md#dept-05-frontend-engineering`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-05-frontend-engineering) | `.agents/rules/departmental_rules.md#dept-05-frontend-engineering` |
+| **Dept 06** | **Backend & API Engineering** | REST/GraphQL APIs, middleware, authorization, caching | `flash` / `pro` | [`departmental_rules.md#dept-06-backend-api-engineering`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-06-backend-api-engineering) | `.agents/rules/departmental_rules.md#dept-06-backend-api-engineering` |
+| **Dept 07** | **Technical Documentation** | OpenAPI/Swagger, architecture docs, API catalogs | `flash_lite` | [`departmental_rules.md#dept-07-technical-documentation`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-07-technical-documentation) | `.agents/rules/departmental_rules.md#dept-07-technical-documentation` |
+| **Dept 08** | **Quality Assurance (QA)** | Unit, integration, E2E (Playwright), TDD, test gates | `flash` | [`departmental_rules.md#dept-08-quality-assurance-testing`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-08-quality-assurance-testing) | `.agents/rules/departmental_rules.md#dept-08-quality-assurance-testing` |
+| **Dept 09** | **Performance & Web Vitals** | LCP/INP/CLS, bundle optimization, memory leak audits | `pro` | [`departmental_rules.md#dept-09-performance-web-vitals`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-09-performance-web-vitals) | `.agents/rules/departmental_rules.md#dept-09-performance-web-vitals` |
+| **Dept 10** | **Application Security** | OWASP Top 10, secret sanitization, SAST scans, CSP | `pro` | [`departmental_rules.md#dept-10-appsec-infosec`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-10-appsec-infosec) | `.agents/rules/departmental_rules.md#dept-10-appsec-infosec` |
+| **Dept 11** | **Legal & License Compliance** | Open-source licenses (MIT/Apache), SPDX, data privacy | `flash_lite` | [`departmental_rules.md#dept-11-legal-license-compliance`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-11-legal-license-compliance) | `.agents/rules/departmental_rules.md#dept-11-legal-license-compliance` |
+| **Dept 12** | **DevOps, Build & Release** | CI/CD workflows, build verification, Rule 6 changes log | `flash_lite` | [`departmental_rules.md#dept-12-devops-build-release`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-12-devops-build-release) | `.agents/rules/departmental_rules.md#dept-12-devops-build-release` |
+| **Dept 13** | **SRE, Backup & DR** | Rule 5 backup, 10-day FIFO, Rule 23 memory sync | `flash_lite` | [`departmental_rules.md#dept-13-sre-backup-ops`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-13-sre-backup-ops) | `.agents/rules/departmental_rules.md#dept-13-sre-backup-ops` |
+| **Dept 14** | **Telemetry & Observability** | Structured logging, metrics, error tracking, alerts | `flash` | [`departmental_rules.md#dept-14-telemetry-flags`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md#dept-14-telemetry-flags) | `.agents/rules/departmental_rules.md#dept-14-telemetry-flags` |
 
 ---
 
@@ -151,5 +158,8 @@ Whenever any rule, documentation, configuration, or structural change is made, `
 - **Global Ecosystem State:** [`C:\Users\Atul Verma\.gemini\memory.md`](file:///C:/Users/Atul%20Verma/.gemini/memory.md)
 - **Architecture Recommendation:** [`architecture_recommendation.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/architecture_recommendation.md)
 - **Master Rules Navigator:** [`C:\Users\Atul Verma\.gemini\config\rules\master_rules_navigator.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/master_rules_navigator.md)
-- **Foundation & Special Operating Rules:** [`foundation_and_special_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/foundation_and_special_rules.md)
-- **Universal Canonical Rules Master:** [`universal_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/archive/universal_rules.md) (Archived canonical reference)
+- **Foundation Core Rules:** [`foundation_core.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/foundation_core.md)
+- **Special Operations Guide:** [`special_operations_guide.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/special_operations_guide.md)
+- **Dynamic Departments Matrix:** [`dynamic_departments_matrix.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/dynamic_departments_matrix.md)
+- **Departmental Rules:** [`departmental_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/departmental_rules.md)
+- **Universal Rules Pointer:** [`universal_rules.md`](file:///C:/Users/Atul%20Verma/.gemini/config/rules/universal_rules.md)
