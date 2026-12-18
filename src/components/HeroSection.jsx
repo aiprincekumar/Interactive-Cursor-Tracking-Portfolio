@@ -1123,16 +1123,27 @@ function HeroSection({
             resetPosition();
             triggerHud('Position Centered 🎯');
           }}
+          onContextMenu={isSimpleMode ? undefined : (e) => {
+            // Long-press on mobile must start the character drag,
+            // not open the browser context menu / callout.
+            e.preventDefault();
+          }}
           className={`relative ${
             isSimpleMode
               ? 'h-[55vh] sm:h-[65vh] md:h-[72vh] aspect-[16/9] w-auto max-w-none flex items-center justify-center select-none pointer-events-none'
-              : `h-[74vh] sm:h-[82vh] md:h-full aspect-[16/9] w-auto max-w-none flex items-center justify-center will-change-transform pointer-events-auto select-none touch-none ${
+              : `h-[74vh] sm:h-[82vh] md:h-full aspect-[16/9] w-auto max-w-none flex items-center justify-center will-change-transform pointer-events-auto select-none touch-pan-y ${
                   isDragging || isHolding
                     ? 'cursor-grabbing'
                     : 'cursor-grab hover:cursor-grab'
                 }`
           }`}
           style={{
+            // pan-y: a touch starting on the character scrolls the page
+            // normally. Only after a touch-and-hold activates the drag
+            // does this switch to none (plus the hook blocks touchmove),
+            // so the character then follows the finger without scrolling.
+            touchAction: isSimpleMode ? 'auto' : (isDragging ? 'none' : 'pan-y'),
+            WebkitTouchCallout: 'none',
             transform: `scale(${effectiveScale})`,
             transformOrigin: activeTransformOrigin,
             transition: reducedMotion

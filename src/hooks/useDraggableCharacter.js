@@ -7,18 +7,26 @@ import { soundFX } from '../utils/audio';
 const STORAGE_KEY = 'portfolio_hero_character_pos';
 
 /**
- * Hold threshold to differentiate normal clicks/taps from deliberate drag pick-up.
+ * Hold threshold to differentiate normal clicks/taps/scrolls from deliberate drag pick-up.
+ * Touch drags only start after this long-press; a touch that moves before it
+ * completes is treated as a page scroll, never as a drag.
  */
-const HOLD_DURATION_MS = 250;
-const DRAG_START_THRESHOLD_PX = 5;
+const HOLD_DURATION_MS = 500;
+const DRAG_START_THRESHOLD_PX = 5; // mouse/pen only: immediate drag after this movement
+const TOUCH_HOLD_SLOP_PX = 10; // touch movement beyond this before hold ends = scroll intent
 const DOUBLE_TAP_DELAY_MS = 300;
+const TAP_MAX_DURATION_MS = 300;
 
 /**
  * useDraggableCharacter Hook
  * 
  * Provides frictionless, 60/120fps physics-ready drag-and-drop capabilities for the Hero Character:
- * - Immediate responsive drag initiation when pointer moves beyond threshold (> 5px), or upon 250ms hold.
- * - Long-press hold (~250ms) with lift/pulse elevation effect before movement starts.
+ * - Mouse/pen: immediate drag initiation when pointer moves beyond threshold (> 5px).
+ * - Touch: drag starts ONLY after a 500ms touch-and-hold. Moving the finger
+ *   before the hold completes cancels the hold so the page scrolls normally
+ *   (the character uses touch-action: pan-y, and scroll is only blocked
+ *   once a hold-drag is actually active).
+ * - Long-press hold (~500ms) with lift/pulse elevation effect before movement starts.
  * - Photo snapshot click suppression when dragging occurs, while allowing single-clicks to capture photos.
  * - Dropped position persistence in localStorage with smooth restoration.
  * - Full Pointer Capture API support for uninterrupted desktop & touch tracking.
@@ -69,6 +77,10 @@ export function useDraggableCharacter({
   const pointerStartRef = useRef({ x: 0, y: 0 });
   const dragOffsetRef = useRef({ x: 0, y: 0 });
   const activePointerIdRef = useRef(null);
+  const activePointerTypeRef = useRef(null);
+  const pointerDownTimeRef = useRef(0);
+  const lastPointerPosRef = useRef({ x: 0, y: 0 });
+  const scrollIntentRef = useRef(false);
   const dragTargetRef = useRef(null);
   const holdTimerRef = useRef(null);
   const liftRafRef = useRef(null);
@@ -289,7 +301,7 @@ export function useDraggableCharacter({
   }, []);
 
   /**
-   * Smoothly animate lift progress during the 250ms hold window
+   * Smoothly animate lift progress during the hold window
    */
   const startLiftAnimation = useCallback(() => {
     const startTime = performance.now();
@@ -324,6 +336,13 @@ export function useDraggableCharacter({
       cancelAnimationFrame(liftRafRef.current);
       liftRafRef.current = null;
     }
+    // Re-anchor the grab offset at the pointer's current position: during a
+    // touch hold the finger may have drifted within the slop radius, and
+    // using the original pointer-down point would make the image jump.
+    dragOffsetRef.current = {
+      x: lastPointerPosRef.current.x - posRef.current.x,
+      y: lastPointerPosRef.current.y - posRef.current.y
+    };
     isHoldingRef.current = true;
     setIsHolding(true);
     isDraggingRef.current = true;
@@ -354,46 +373,34 @@ export function useDraggableCharacter({
     // Only primary button (left click or touch)
     if (e.button !== undefined && e.button !== 0) return;
 
-    // Check for double click / double tap
-    const now = performance.now();
-    const timeDelta = now - lastTapTimeRef.current;
-    const distDelta = Math.hypot(
-      e.clientX - lastTapPosRef.current.x,
-      e.clientY - lastTapPosRef.current.y
-    );
-
-    if (timeDelta < DOUBLE_TAP_DELAY_MS && distDelta < 24) {
-      // Double click / tap detected!
+    // Second finger while a gesture is already active (e.g. pinch-zoom):
+    // cancel any pending hold / active drag so pinch and drag never fight.
+    if (activePointerIdRef.current !== null && e.pointerId !== activePointerIdRef.current) {
       cancelHold();
-      resetPosition();
-      lastTapTimeRef.current = 0;
-
-      // Suppress subsequent click event resulting from double-click recenter
-      hasDraggedRef.current = true;
-      const suppressClick = (evt) => {
-        evt.stopPropagation();
-        evt.stopImmediatePropagation();
-        evt.preventDefault();
-      };
-      window.addEventListener('click', suppressClick, { capture: true, once: true });
-      setTimeout(() => {
-        window.removeEventListener('click', suppressClick, { capture: true });
-        hasDraggedRef.current = false;
-      }, 100);
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsDragging(false);
+        setPosition({ ...posRef.current });
+        persistPosition(posRef.current);
+      }
+      scrollIntentRef.current = true;
       return;
     }
 
-    lastTapTimeRef.current = now;
-    lastTapPosRef.current = { x: e.clientX, y: e.clientY };
-
-    // Reset drag status for new pointer interaction
+    // Reset drag status for new pointer interaction.
+    // (Double-tap detection happens on pointer UP, so a quick second
+    // touch that turns into a scroll can never trigger a reset.)
     hasDraggedRef.current = false;
+    scrollIntentRef.current = false;
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
+    lastPointerPosRef.current = { x: e.clientX, y: e.clientY };
+    pointerDownTimeRef.current = performance.now();
     dragOffsetRef.current = {
       x: e.clientX - posRef.current.x,
       y: e.clientY - posRef.current.y
     };
     activePointerIdRef.current = e.pointerId;
+    activePointerTypeRef.current = e.pointerType || 'mouse';
     dragTargetRef.current = e.target;
 
     // Stop active spring animation if in motion
@@ -410,9 +417,12 @@ export function useDraggableCharacter({
 
     holdTimerRef.current = setTimeout(() => {
       holdTimerRef.current = null;
-      activateDrag(e);
+      // A touch that already turned into a scroll must never activate.
+      if (!scrollIntentRef.current && activePointerIdRef.current !== null) {
+        activateDrag(e);
+      }
     }, HOLD_DURATION_MS);
-  }, [cancelHold, resetPosition, startLiftAnimation, updateBoundsCache, activateDrag]);
+  }, [cancelHold, persistPosition, startLiftAnimation, updateBoundsCache, activateDrag]);
 
   /**
    * Handle Pointer Move
@@ -423,12 +433,28 @@ export function useDraggableCharacter({
       return;
     }
 
-    // If pointer is down but not dragging yet, check if movement exceeds threshold to initiate drag immediately
+    lastPointerPosRef.current = { x: e.clientX, y: e.clientY };
+
+    // If pointer is down but not dragging yet, decide what this gesture is.
     if (!isDraggingRef.current && activePointerIdRef.current !== null) {
+      if (scrollIntentRef.current) return;
       const dx = e.clientX - pointerStartRef.current.x;
       const dy = e.clientY - pointerStartRef.current.y;
       const distance = Math.hypot(dx, dy);
 
+      if (activePointerTypeRef.current === 'touch') {
+        // Touch: movement before the hold completes means the user is
+        // scrolling the page, not dragging the character. Cancel the
+        // pending hold and let the browser scroll (touch-action: pan-y).
+        // The drag can only begin from the hold timer, never from movement.
+        if (distance > TOUCH_HOLD_SLOP_PX) {
+          scrollIntentRef.current = true;
+          cancelHold();
+        }
+        return;
+      }
+
+      // Mouse/pen: keep the immediate, responsive drag.
       if (distance >= DRAG_START_THRESHOLD_PX) {
         activateDrag(e);
       }
@@ -457,15 +483,21 @@ export function useDraggableCharacter({
         effectiveCharRef.current.style.transform = `translate3d(${clamped.x.toFixed(2)}px, ${clamped.y.toFixed(2)}px, 0)`;
       }
     }
-  }, [activateDrag, clampToBounds, effectiveCharRef]);
+  }, [activateDrag, cancelHold, clampToBounds, effectiveCharRef]);
 
   /**
    * Handle Pointer Up / Pointer Cancel
    */
   const handlePointerUp = useCallback((e) => {
+    // Ignore other fingers (e.g. the second pinch finger lifting).
+    if (activePointerIdRef.current !== null && e?.pointerId !== undefined && e.pointerId !== activePointerIdRef.current) {
+      return;
+    }
     const wasDragging = isDraggingRef.current || hasDraggedRef.current;
+    const wasScroll = scrollIntentRef.current;
+    const pointerType = activePointerTypeRef.current;
 
-    // If released before 250ms hold finished and without dragging
+    // If released before the hold finished and without dragging
     if (holdTimerRef.current) {
       cancelHold();
     }
@@ -514,7 +546,47 @@ export function useDraggableCharacter({
       }, 100);
     }
 
+    // Double-tap (touch/pen) detection on release: only a short, nearly
+    // stationary tap counts, so scrolls can never trigger the reset.
+    // Mouse double-click is handled by the component's onDoubleClick.
+    if (!wasDragging && !wasScroll && e?.type !== 'pointercancel' && pointerType !== 'mouse') {
+      const now = performance.now();
+      const tapDuration = now - pointerDownTimeRef.current;
+      const tapMovement = Math.hypot(
+        (e?.clientX ?? pointerStartRef.current.x) - pointerStartRef.current.x,
+        (e?.clientY ?? pointerStartRef.current.y) - pointerStartRef.current.y
+      );
+      if (tapDuration <= TAP_MAX_DURATION_MS && tapMovement <= TOUCH_HOLD_SLOP_PX) {
+        const sinceLastTap = now - lastTapTimeRef.current;
+        const tapDist = Math.hypot(
+          pointerStartRef.current.x - lastTapPosRef.current.x,
+          pointerStartRef.current.y - lastTapPosRef.current.y
+        );
+        if (sinceLastTap < DOUBLE_TAP_DELAY_MS && tapDist < 24) {
+          lastTapTimeRef.current = 0;
+          resetPosition();
+          // Suppress the click from this second tap (photo capture).
+          hasDraggedRef.current = true;
+          const suppressClick = (evt) => {
+            evt.stopPropagation();
+            evt.stopImmediatePropagation();
+            evt.preventDefault();
+          };
+          window.addEventListener('click', suppressClick, { capture: true, once: true });
+          setTimeout(() => {
+            window.removeEventListener('click', suppressClick, { capture: true });
+            hasDraggedRef.current = false;
+          }, 100);
+        } else {
+          lastTapTimeRef.current = now;
+          lastTapPosRef.current = { ...pointerStartRef.current };
+        }
+      }
+    }
+
     activePointerIdRef.current = null;
+    activePointerTypeRef.current = null;
+    scrollIntentRef.current = false;
     dragTargetRef.current = null;
   }, [cancelHold, persistPosition, resetPosition]);
 
@@ -529,6 +601,8 @@ export function useDraggableCharacter({
       }
       hasDraggedRef.current = false;
       activePointerIdRef.current = null;
+      activePointerTypeRef.current = null;
+      scrollIntentRef.current = false;
       dragTargetRef.current = null;
     }
   }, [isDragAllowed, cancelHold]);
@@ -554,19 +628,35 @@ export function useDraggableCharacter({
     };
 
     const onWindowPointerUp = (e) => {
-      if (isDraggingRef.current || holdTimerRef.current) {
+      // Always clean up an active gesture, even if the pointer is released
+      // outside the character before any hold/drag started; otherwise the
+      // stale active pointer would block the next touch.
+      if (activePointerIdRef.current !== null) {
         handlePointerUp(e);
+      }
+    };
+
+    // Block page scrolling ONLY while a touch hold-drag is active. Before
+    // the hold completes this never fires preventDefault, so normal
+    // scrolling from the character works (touch-action: pan-y). Once the
+    // user has held still and the drag starts, this stops the browser
+    // from taking the gesture over as a scroll mid-drag.
+    const onWindowTouchMove = (e) => {
+      if (isDraggingRef.current && activePointerTypeRef.current === 'touch' && e.cancelable) {
+        e.preventDefault();
       }
     };
 
     window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
     window.addEventListener('pointerup', onWindowPointerUp, { passive: true });
     window.addEventListener('pointercancel', onWindowPointerUp, { passive: true });
+    window.addEventListener('touchmove', onWindowTouchMove, { passive: false });
 
     return () => {
       window.removeEventListener('pointermove', onWindowPointerMove);
       window.removeEventListener('pointerup', onWindowPointerUp);
       window.removeEventListener('pointercancel', onWindowPointerUp);
+      window.removeEventListener('touchmove', onWindowTouchMove);
     };
   }, [handlePointerMove, handlePointerUp]);
 
