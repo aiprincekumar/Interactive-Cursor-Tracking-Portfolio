@@ -213,7 +213,6 @@ function HeroSection({
     posRef,
     isHolding,
     isDragging,
-    isDraggingRef,
     liftProgress,
     liftProgressRef: hookLiftProgressRef,
     isDisplaced,
@@ -717,12 +716,6 @@ function HeroSection({
     if (reducedMotion || isSimpleMode) return;
 
     const handleWindowPointer = (e) => {
-      // Touch movement while scrolling must NOT move the character:
-      // no gaze/parallax follow from a scrolling finger. Touch only
-      // steers the character while a touch-and-hold drag is active.
-      const isTouchMove = e.type === 'touchmove' || e.pointerType === 'touch';
-      if (isTouchMove && !isDraggingRef?.current) return;
-
       const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX);
       const clientY = e.clientY ?? (e.touches && e.touches[0]?.clientY);
       if (clientX === undefined || clientY === undefined) return;
