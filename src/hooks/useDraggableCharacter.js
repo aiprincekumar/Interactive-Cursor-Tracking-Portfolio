@@ -11,7 +11,7 @@ const STORAGE_KEY = 'portfolio_hero_character_pos';
  * Touch drags only start after this long-press; a touch that moves before it
  * completes is treated as a page scroll, never as a drag.
  */
-const HOLD_DURATION_MS = 500;
+const HOLD_DURATION_MS = 800;
 const DRAG_START_THRESHOLD_PX = 5; // mouse/pen only: immediate drag after this movement
 const TOUCH_HOLD_SLOP_PX = 10; // touch movement beyond this before hold ends = scroll intent
 const DOUBLE_TAP_DELAY_MS = 300;
@@ -22,11 +22,11 @@ const TAP_MAX_DURATION_MS = 300;
  * 
  * Provides frictionless, 60/120fps physics-ready drag-and-drop capabilities for the Hero Character:
  * - Mouse/pen: immediate drag initiation when pointer moves beyond threshold (> 5px).
- * - Touch: drag starts ONLY after a 500ms touch-and-hold. Moving the finger
+ * - Touch: drag starts ONLY after an 800ms touch-and-hold. Moving the finger
  *   before the hold completes cancels the hold so the page scrolls normally
  *   (the character uses touch-action: pan-y, and scroll is only blocked
  *   once a hold-drag is actually active).
- * - Long-press hold (~500ms) with lift/pulse elevation effect before movement starts.
+ * - Long-press hold (~800ms) with lift/pulse elevation effect before movement starts.
  * - Photo snapshot click suppression when dragging occurs, while allowing single-clicks to capture photos.
  * - Dropped position persistence in localStorage with smooth restoration.
  * - Full Pointer Capture API support for uninterrupted desktop & touch tracking.
@@ -690,6 +690,7 @@ export function useDraggableCharacter({
     posRef,
     isHolding,
     isDragging,
+    isDraggingRef,
     liftProgress,
     liftProgressRef,
     isDisplaced,
